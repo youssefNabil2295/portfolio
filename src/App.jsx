@@ -1,329 +1,662 @@
 import { useState, useEffect, useRef } from 'react'
 
-// ─── DATA ───────────────────────────────────────────────
-const NAV_LINKS = ['Home', 'About', 'Projects', 'Skills', 'Contact']
+// ─── TRANSLATIONS & DATA ────────────────────────────────
+const NAV_IDS = ['home', 'about', 'projects', 'skills', 'contact']
 
-const SKILLS = [
-  { name: 'React', level: 88, tag: 'Framework' },
-  { name: 'JavaScript (ES6+)', level: 85, tag: 'Language' },
-  { name: 'HTML5', level: 95, tag: 'Markup' },
-  { name: 'CSS3 & Animations', level: 88, tag: 'Styling' },
-  { name: 'Tailwind CSS', level: 82, tag: 'Styling' },
-  { name: 'REST APIs', level: 78, tag: 'Integration' },
-  { name: 'Git & GitHub', level: 75, tag: 'Tools' },
-  { name: 'Responsive Design', level: 92, tag: 'Design' },
-]
+const UI_TEXT = {
+  en: {
+    langToggle: 'العربية',
+    langAria: 'Switch language to Arabic',
+    nav: {
+      home: 'Home',
+      about: 'About',
+      projects: 'Projects',
+      skills: 'Skills',
+      contact: 'Contact',
+    },
+    menuOpen: 'MENU',
+    menuClose: 'CLOSE',
+    heroBadge: 'Frontend Developer · React & Next.js',
+    heroName: 'Youssef Nabil',
+    heroHeadline: 'Interactive & high-speed web interfaces.',
+    heroDesc:
+      'I build structured multi-page websites, medical & service platforms, and e-commerce interfaces with React, Next.js, and Tailwind CSS—combining smooth motion with fast performance.',
+    exploreBtn: 'Explore Projects',
+    contactBtn: 'Contact Me',
+    cvBtn: 'Download CV ↓',
+    cvFileName: 'youssef-nabil-cv.pdf',
+    stats: {
+      projectsNum: '5',
+      projectsLabel: 'Live Projects',
+      stackNum: 'React / Next',
+      stackLabel: 'Core Stack',
+      motionNum: '60fps',
+      motionLabel: 'Smooth Motion',
+    },
+    profileLocation: 'Cairo, Egypt · Available',
+    githubLabel: 'GitHub',
+    aboutEyebrow: 'About Me',
+    aboutTitle: 'Modern UI engineering built for real impact.',
+    aboutP1:
+      'I am a Frontend Developer based in Egypt focused on turning clinics, service brands, e-commerce catalogs, and portfolios into fast, polished web experiences.',
+    aboutP2:
+      'Every interface balances visual craft, intuitive structure, and lightweight motion without slowing down load times.',
+    pillars: [
+      {
+        title: 'Component-Driven UI',
+        desc: 'Clean, reusable React and Next.js components built for clarity and scalability.',
+      },
+      {
+        title: 'Fluid Responsiveness',
+        desc: 'Adaptive layouts crafted for mobile, tablet, and desktop screens with zero layout shift.',
+      },
+      {
+        title: 'Structured User Flows',
+        desc: 'Clear navigation, service sections, and conversion paths across multi-page apps.',
+      },
+      {
+        title: 'Fast Production Shipping',
+        desc: 'Streamlined Git & GitHub workflow with rapid, reliable deployments on Vercel.',
+      },
+    ],
+    projectsEyebrow: 'Selected Work',
+    projectsTitle: 'Featured Projects',
+    categories: {
+      All: 'All',
+      'Healthcare & Clinics': 'Healthcare & Clinics',
+      'Business & Services': 'Business & Services',
+      'E-Commerce': 'E-Commerce',
+      'Portfolios & Brands': 'Portfolios & Brands',
+    },
+    liveDemo: 'Live Demo',
+    skillsEyebrow: 'Capabilities',
+    skillsTitle: 'Technical Skills',
+    skillGroups: [
+      {
+        title: 'Core Frontend & Frameworks',
+        items: [
+          { name: 'React', level: 90 },
+          { name: 'Next.js', level: 84 },
+          { name: 'JavaScript (ES6+)', level: 88 },
+          { name: 'HTML5 & Semantic Markup', level: 95 },
+        ],
+      },
+      {
+        title: 'Styling, UI & Architecture',
+        items: [
+          { name: 'Tailwind CSS', level: 90 },
+          { name: 'CSS3 & Animations', level: 88 },
+          { name: 'Responsive & Mobile-First Design', level: 94 },
+          { name: 'UI/UX & Multi-Page Architecture', level: 86 },
+        ],
+      },
+      {
+        title: 'Integration & Workflow',
+        items: [
+          { name: 'REST APIs & State Management', level: 82 },
+          { name: 'Git, GitHub & Vercel Deployment', level: 85 },
+        ],
+      },
+    ],
+    contactEyebrow: 'Contact',
+    contactTitle: "Let's Build Something Great",
+    contactDesc:
+      'Available for frontend roles, client websites, and freelance projects. Copy my contact details or connect directly on GitHub, LinkedIn, or WhatsApp.',
+    emailLabel: 'Email',
+    phoneLabel: 'Phone',
+    clickToCopy: 'Click to copy',
+    copiedText: 'Copied to clipboard',
+    linkedinLabel: 'LinkedIn',
+    whatsappLabel: 'WhatsApp',
+    footerPrefix: 'Built by',
+    footerAuthor: 'Youssef Nabil',
+  },
+  ar: {
+    langToggle: 'English',
+    langAria: 'تبديل اللغة إلى الإنجليزية',
+    nav: {
+      home: 'الرئيسية',
+      about: 'عني',
+      projects: 'المشاريع',
+      skills: 'المهارات',
+      contact: 'تواصل معي',
+    },
+    menuOpen: 'القائمة',
+    menuClose: 'إغلاق',
+    heroBadge: 'مطور واجهات أمامية · React و Next.js',
+    heroName: 'يوسف نبيل',
+    heroHeadline: 'واجهات ويب تفاعلية وسريعة الأداء.',
+    heroDesc:
+      'أبني مواقع متعددة الصفحات ومنصات طبية وخدمية ومتاجر إلكترونية باستخدام React و Next.js و Tailwind CSS، مع حركة سلسة وأداء خفيف وسريع.',
+    exploreBtn: 'استعرض المشاريع',
+    contactBtn: 'تواصل معي',
+    cvBtn: 'تحميل السيرة الذاتية ↓',
+    cvFileName: 'youssef-nabil-cv.pdf',
+    stats: {
+      projectsNum: '5',
+      projectsLabel: 'مشاريع حية',
+      stackNum: 'React / Next',
+      stackLabel: 'التقنيات الأساسية',
+      motionNum: '60fps',
+      motionLabel: 'حركة سلسة',
+    },
+    profileLocation: 'القاهرة، مصر · متاح للعمل',
+    githubLabel: 'GitHub',
+    aboutEyebrow: 'نبذة عني',
+    aboutTitle: 'هندسة واجهات عصرية تخدم المشاريع الحقيقية.',
+    aboutP1:
+      'أنا مطور واجهات أمامية مقيم في مصر، أركز على تحويل العيادات والعلامات الخدمية والمتاجر الإلكترونية والملفات التعريفية إلى مواقع سريعة ومنظمة.',
+    aboutP2:
+      'أحرص في كل واجهة على وضوح التسلسل البصري وسهولة التصفح وحركة خفيفة لا تؤثر على سرعة التحميل.',
+    pillars: [
+      {
+        title: 'مكونات قابلة لإعادة الاستخدام',
+        desc: 'بناء مكونات React و Next.js منظمة يسهل تطويرها وصيانتها مستقبلاً.',
+      },
+      {
+        title: 'تجاوب كامل على كل الشاشات',
+        desc: 'تصميم مرن يضبط المقاسات على الموبايل والتابلت والديسكتوب بدون خلل في التنسيق.',
+      },
+      {
+        title: 'رحلة مستخدم واضحة',
+        desc: 'تنقل منظم بين الصفحات وأقسام واضحة للخدمات ودعوات تواصل مباشرة.',
+      },
+      {
+        title: 'نشر سريع ومستقر',
+        desc: 'إدارة الكود عبر Git و GitHub مع رفع ونشر سريع على Vercel.',
+      },
+    ],
+    projectsEyebrow: 'أعمال مختارة',
+    projectsTitle: 'أبرز المشاريع',
+    categories: {
+      All: 'الكل',
+      'Healthcare & Clinics': 'العيادات والصحة',
+      'Business & Services': 'الأعمال والخدمات',
+      'E-Commerce': 'التجارة الإلكترونية',
+      'Portfolios & Brands': 'البورتفوليو والعلامات',
+    },
+    liveDemo: 'معاينة مباشرة',
+    skillsEyebrow: 'الإمكانات التقنية',
+    skillsTitle: 'المهارات',
+    skillGroups: [
+      {
+        title: 'الأساسيات وأطر العمل',
+        items: [
+          { name: 'React', level: 90 },
+          { name: 'Next.js', level: 84 },
+          { name: 'JavaScript (ES6+)', level: 88 },
+          { name: 'HTML5 & Semantic Markup', level: 95 },
+        ],
+      },
+      {
+        title: 'التنسيق والواجهات والهيكلة',
+        items: [
+          { name: 'Tailwind CSS', level: 90 },
+          { name: 'CSS3 & Animations', level: 88 },
+          { name: 'Responsive & Mobile-First Design', level: 94 },
+          { name: 'UI/UX & Multi-Page Architecture', level: 86 },
+        ],
+      },
+      {
+        title: 'الربط وسير العمل',
+        items: [
+          { name: 'REST APIs & State Management', level: 82 },
+          { name: 'Git, GitHub & Vercel Deployment', level: 85 },
+        ],
+      },
+    ],
+    contactEyebrow: 'التواصل',
+    contactTitle: 'لنبدأ مشروعاً مميزاً معاً',
+    contactDesc:
+      'متاح لوظائف الواجهات الأمامية ومواقع العملاء ومشاريع الفريلانس. انسخ بيانات التواصل أو راسلني مباشرة عبر GitHub أو LinkedIn أو واتساب.',
+    emailLabel: 'البريد الإلكتروني',
+    phoneLabel: 'رقم الهاتف',
+    clickToCopy: 'اضغط للنسخ',
+    copiedText: 'تم النسخ',
+    linkedinLabel: 'LinkedIn',
+    whatsappLabel: 'واتساب',
+    footerPrefix: 'تصميم وتطوير',
+    footerAuthor: 'يوسف نبيل',
+  },
+}
 
 const PROJECTS = [
   {
-    title: 'Multi-Vendor E-Commerce Platform',
-    description:
-      'A comprehensive online shopping platform featuring a fully interactive product catalog, categorized navigation, search system, and dynamic shopping cart management. Built to deliver a seamless client-side user experience with rapid rendering.',
+    title: {
+      en: 'Perfect Care Clinics',
+      ar: 'عيادات بيرفكت كير (Perfect Care Clinics)',
+    },
+    category: 'Healthcare & Clinics',
+    role: {
+      en: 'Frontend Architecture & Multi-Page UI',
+      ar: 'هيكلة الواجهة وبناء الصفحات المتعددة',
+    },
+    year: '2026',
+    description: {
+      en: 'Multi-page web platform for medical and aesthetic clinics with clear service sections, intuitive navigation, and structured user flows across pages.',
+      ar: 'منصة ويب متعددة الصفحات لعيادات طبية وتجميلية بتقسيم واضح للخدمات وتنقل سلس ومسارات تصفح منظمة عبر الصفحات.',
+    },
+    tags: ['React', 'Next.js', 'Tailwind CSS', 'Multi-Page UI', 'Responsive Design'],
+    accent: '#38bdf8',
+    liveLink: 'https://www.perfectcareclinics.com/',
+    github: 'https://github.com/youssefNabil2295',
+  },
+  {
+    title: {
+      en: 'Alabed',
+      ar: 'العابد (Alabed)',
+    },
+    category: 'Business & Services',
+    role: {
+      en: 'Frontend Development & Deployment',
+      ar: 'تطوير الواجهة والنشر',
+    },
+    year: '2026',
+    description: {
+      en: 'Fast, responsive web application deployed on Vercel with clean layout structure, organized service blocks, and smooth cross-device performance.',
+      ar: 'تطبيق ويب سريع ومتجاوب منشور على Vercel بهيكلة واضحة وأقسام منظمة وأداء سلس على مختلف الأجهزة.',
+    },
+    tags: ['React', 'Tailwind CSS', 'Responsive UI', 'Performance', 'Vercel'],
+    accent: '#2dd4bf',
+    liveLink: 'https://alabed.vercel.app/',
+    github: 'https://github.com/youssefNabil2295',
+  },
+  {
+    title: {
+      en: 'Multi-Vendor E-Commerce Platform',
+      ar: 'منصة تجارة إلكترونية متعددة الأقسام',
+    },
+    category: 'E-Commerce',
+    role: {
+      en: 'Frontend Development & State Management',
+      ar: 'تطوير الواجهة وإدارة الحالة',
+    },
+    year: '2026',
+    description: {
+      en: 'Online shopping platform featuring an interactive product catalog, categorized navigation, search, and dynamic shopping cart management.',
+      ar: 'منصة تسوق إلكترونية تضم كتالوج منتجات تفاعلي وتصنيفات واضحة وبحثاً وإدارة ديناميكية لسلة المشتريات.',
+    },
     tags: ['React', 'React Router', 'Tailwind CSS', 'State Management', 'Responsive Design'],
-    emoji: '🛒',
-    accent: '#00f5a0',
+    accent: '#38bdf8',
     liveLink: 'https://e-commerce-nine-phi-10.vercel.app/#/',
     github: 'https://github.com/youssefNabil2295',
   },
   {
-    title: 'She Clinic Website',
-    description:
-      'A premium, modern web application designed for a specialized beauty and medical clinic. Features a clean multi-page user interface built with advanced components, custom booking inquiries, detailed service highlights, and an interactive image gallery.',
+    title: {
+      en: 'She Clinic Website',
+      ar: 'موقع شي كلينك (She Clinic)',
+    },
+    category: 'Healthcare & Clinics',
+    role: {
+      en: 'UI/UX Implementation & Interactive Flows',
+      ar: 'تنفيذ تجربة المستخدم والتدفقات التفاعلية',
+    },
+    year: '2026',
+    description: {
+      en: 'Multi-page web application for a beauty and medical clinic featuring modular components, service highlights, booking inquiries, and an interactive gallery.',
+      ar: 'موقع ويب متعدد الصفحات لعيادة تجميل وطبية بمكونات مرنة وعرض للخدمات وطلبات الحجز ومعرض صور تفاعلي.',
+    },
     tags: ['React', 'Tailwind CSS', 'UI/UX Design', 'Interactive UI', 'Multi-Page Navigation'],
-    emoji: '✨',
-    accent: '#ff007f',
+    accent: '#f472b6',
     liveLink: 'https://she-clinic.vercel.app/',
     github: 'https://github.com/youssefNabil2295',
   },
   {
-    title: 'Menna Ismail Makeup Artist Portfolio',
-    description:
-      'A sleek, visually stunning brand presentation platform showcasing professional makeup services, pricing structures, and media showcases. Heavily optimized for mobile devices with high-performance responsive layout distributions.',
+    title: {
+      en: 'Menna Ismail Makeup Artist Portfolio',
+      ar: 'بورتفوليو خبيرة التجميل منة إسماعيل',
+    },
+    category: 'Portfolios & Brands',
+    role: {
+      en: 'Responsive Design & Brand Presentation',
+      ar: 'تصميم متجاوب وعرض الهوية البصرية',
+    },
+    year: '2026',
+    description: {
+      en: 'Brand portfolio showcasing makeup services, pricing details, and visual galleries with a mobile-first responsive layout.',
+      ar: 'موقع تعريفي يعرض خدمات التجميل وتفاصيل الباقات ومعارض الصور بتصميم يبدأ من الموبايل أولاً.',
+    },
     tags: ['React', 'Tailwind CSS', 'Visual Portfolio', 'Mobile First', 'Modern Layouts'],
-    emoji: '💄',
-    accent: '#00d4ff',
+    accent: '#2dd4bf',
     liveLink: 'https://menna-ismail-makeup-artist.vercel.app/',
     github: 'https://github.com/youssefNabil2295',
   },
 ]
 
+const CATEGORIES = [
+  'All',
+  'Healthcare & Clinics',
+  'Business & Services',
+  'E-Commerce',
+  'Portfolios & Brands',
+]
+
 // ─── HOOKS ──────────────────────────────────────────────
-function useReveal() {
+function useReveal(triggerKey = '') {
   useEffect(() => {
+    const elements = Array.from(document.querySelectorAll('.reveal'))
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible')
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+            observer.unobserve(entry.target)
           }
         })
       },
-      { threshold: 0.15 }
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     )
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+
+    elements.forEach((el) => {
+      const rect = el.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add('visible')
+      } else {
+        observer.observe(el)
+      }
+    })
+
     return () => observer.disconnect()
-  }, [])
+  }, [triggerKey])
+}
+
+function useScrollSpy(setActive) {
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 180
+      for (let i = NAV_IDS.length - 1; i >= 0; i--) {
+        const section = document.getElementById(NAV_IDS[i])
+        if (section && section.offsetTop <= scrollPos) {
+          setActive(NAV_IDS[i])
+          break
+        }
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [setActive])
 }
 
 // ─── COMPONENTS ─────────────────────────────────────────
-
 function CursorGlow() {
   const ref = useRef(null)
+  const targetRef = useRef({ x: -500, y: -500 })
+  const currentRef = useRef({ x: -500, y: -500 })
+
   useEffect(() => {
+    let rafId
     const move = (e) => {
-      if (ref.current) {
-        ref.current.style.left = e.clientX + 'px'
-        ref.current.style.top = e.clientY + 'px'
-      }
+      targetRef.current = { x: e.clientX, y: e.clientY }
     }
-    window.addEventListener('mousemove', move)
-    return () => window.removeEventListener('mousemove', move)
+    const tick = () => {
+      currentRef.current.x += (targetRef.current.x - currentRef.current.x) * 0.14
+      currentRef.current.y += (targetRef.current.y - currentRef.current.y) * 0.14
+      if (ref.current) {
+        ref.current.style.transform = `translate3d(${currentRef.current.x}px, ${currentRef.current.y}px, 0) translate(-50%, -50%)`
+      }
+      rafId = requestAnimationFrame(tick)
+    }
+
+    window.addEventListener('mousemove', move, { passive: true })
+    rafId = requestAnimationFrame(tick)
+
+    return () => {
+      window.removeEventListener('mousemove', move)
+      cancelAnimationFrame(rafId)
+    }
   }, [])
-  return <div ref={ref} className="cursor-glow" />
+
+  return <div ref={ref} aria-hidden="true" className="cursor-glow pointer-events-none" />
 }
 
-function Navbar({ active, setActive, menuOpen, setMenuOpen }) {
+function Navbar({ lang, onToggleLang, t, active, setActive, menuOpen, setMenuOpen }) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50)
-    window.addEventListener('scroll', onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 36)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleNav = (link) => {
-    setActive(link)
+  const handleNav = (id) => {
+    setActive(id)
     setMenuOpen(false)
-    document.getElementById(link.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'bg-darker/90 backdrop-blur-md border-b border-border' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="font-display font-bold text-xl tracking-tight">
-          <span className="text-white">YN</span>
+    <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 transition-all duration-300">
+      <div
+        className={`max-w-5xl mx-auto rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between gap-3 transition-all duration-300 ${
+          scrolled
+            ? 'bg-darker/90 backdrop-blur-xl border border-accent/25 shadow-xl shadow-black/35'
+            : 'bg-card/70 backdrop-blur-md border border-border/80'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => handleNav('home')}
+          className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1.5 group shrink-0"
+        >
+          <span className="inline-block w-2 h-2 rounded-full bg-accent group-hover:scale-125 transition-transform" />
+          <span>{lang === 'ar' ? 'يوسف' : 'Youssef'}</span>
           <span className="text-accent">.</span>
-        </div>
+        </button>
 
-        <ul className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <li key={link}>
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+          {NAV_IDS.map((id) => {
+            const isActive = active === id
+            return (
               <button
-                onClick={() => handleNav(link)}
-                className={`font-body text-sm tracking-wide transition-all duration-300 relative group ${
-                  active === link ? 'text-accent' : 'text-slate-400 hover:text-white'
+                type="button"
+                key={id}
+                onClick={() => handleNav(id)}
+                className={`font-body text-sm px-3.5 py-1.5 rounded-xl transition-all duration-200 ${
+                  isActive
+                    ? 'bg-accent text-darker font-semibold shadow-sm shadow-accent/30'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
-                {link}
-                <span
-                  className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ${
-                    active === link ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                />
+                {t.nav[id]}
               </button>
-            </li>
-          ))}
-        </ul>
+            )
+          })}
+        </nav>
 
-        <button
-          className="md:hidden text-slate-400 hover:text-accent transition-colors"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <div className="w-6 h-5 flex flex-col justify-between">
-            <span className={`h-0.5 bg-current transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2.5' : ''}`} />
-            <span className={`h-0.5 bg-current transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`h-0.5 bg-current transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-          </div>
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleLang}
+            aria-label={t.langAria}
+            className="action-btn px-3 py-1.5 rounded-xl border border-accent/45 bg-accent/10 text-accent hover:bg-accent hover:text-darker font-body font-semibold text-xs transition-colors"
+          >
+            {t.langToggle}
+          </button>
+
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden text-slate-200 hover:text-accent px-3 py-1.5 rounded-xl border border-border bg-darker/70 font-body text-xs transition-colors"
+          >
+            {menuOpen ? t.menuClose : t.menuOpen}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
-        <div className="md:hidden bg-darker/95 backdrop-blur-md border-t border-border px-6 py-4">
-          {NAV_LINKS.map((link) => (
+        <div className="md:hidden max-w-5xl mx-auto mt-2 bg-darker/95 backdrop-blur-xl border border-border rounded-2xl p-3 space-y-1 shadow-2xl">
+          {NAV_IDS.map((id) => (
             <button
-              key={link}
-              onClick={() => handleNav(link)}
-              className={`block w-full text-left py-3 font-body text-sm tracking-wide transition-colors ${
-                active === link ? 'text-accent' : 'text-slate-400 hover:text-white'
+              type="button"
+              key={id}
+              onClick={() => handleNav(id)}
+              className={`block w-full text-start py-2.5 px-4 rounded-xl font-body text-sm transition-colors ${
+                active === id
+                  ? 'bg-accent text-darker font-semibold'
+                  : 'text-slate-300 hover:bg-card hover:text-white'
               }`}
             >
-              {link}
+              {t.nav[id]}
             </button>
           ))}
         </div>
       )}
-    </nav>
+    </header>
   )
 }
 
-function Hero() {
+function Hero({ t }) {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden px-6"
+      className="min-h-screen flex items-center relative overflow-hidden px-6 pt-28 pb-16"
     >
-      <div
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(0,245,160,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,160,0.5) 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }}
-      />
+      <div aria-hidden="true" className="hero-orb hero-orb-1 pointer-events-none" />
+      <div aria-hidden="true" className="hero-orb hero-orb-2 pointer-events-none" />
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent/5 blur-3xl" />
-
-      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center relative z-10">
-        <div>
-          <div className="inline-flex items-center gap-2 border border-accent/30 bg-accent/5 rounded-full px-4 py-1.5 mb-6">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-            <span className="font-mono text-xs text-accent tracking-wider">Available for work</span>
+      <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center relative z-10">
+        <div className="lg:col-span-7">
+          <div className="inline-flex items-center gap-2 border border-accent/35 bg-accent/10 rounded-full px-4 py-1.5 mb-6">
+            <span className="w-2 h-2 rounded-full bg-accent2 animate-pulse" />
+            <span className="font-mono text-xs text-accent tracking-wide">{t.heroBadge}</span>
           </div>
 
-          <h1 className="font-display font-extrabold text-5xl md:text-6xl lg:text-7xl leading-none mb-4">
-            <span className="text-white">Youssef</span>
-            <br />
-            <span className="text-accent">Nabil</span>
+          <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-[1.12] mb-5">
+            {t.heroName}
+            <span className="block bg-gradient-to-r from-accent via-accent2 to-accent bg-clip-text text-transparent text-2xl sm:text-4xl mt-3 leading-[1.25]">
+              {t.heroHeadline}
+            </span>
           </h1>
 
-          <p className="font-mono text-accent2 text-lg mb-4 tracking-wide">
-            Frontend Developer
+          <p className="font-body text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+            {t.heroDesc}
           </p>
 
-          <p className="font-body text-slate-400 text-base leading-relaxed mb-8 max-w-md">
-            Crafting fast, clean, and visually compelling web experiences with React.
-            Flexible in adapting custom layouts and dedicated to turning software ideas into premium user interfaces.
-          </p>
-
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap items-center gap-3.5">
             <a
               href="#projects"
               onClick={(e) => {
                 e.preventDefault()
                 document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
               }}
-              className="group inline-flex items-center gap-2 bg-accent text-dark font-display font-bold px-6 py-3 rounded-lg hover:bg-accent/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent/25"
+              className="action-btn inline-flex items-center gap-2 bg-accent text-darker font-display font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-accent/25"
             >
-              View Projects
-              <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+              <span>{t.exploreBtn}</span>
+              <span aria-hidden="true">→</span>
             </a>
+
             <a
-              href="https://github.com/youssefNabil2295"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-border text-slate-300 font-display font-semibold px-6 py-3 rounded-lg hover:border-accent/50 hover:text-accent transition-all duration-300"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+              }}
+              className="action-btn inline-flex items-center gap-2 border border-border bg-card/85 text-white font-display font-semibold text-sm px-6 py-3.5 rounded-xl hover:border-accent/50"
             >
-              GitHub
+              {t.contactBtn}
             </a>
+
             <a
               href="/cv.pdf"
-              download="youssef-nabil-cv"
-              className="inline-flex items-center gap-2 border border-accent text-accent font-display font-semibold px-6 py-3 rounded-lg hover:bg-accent hover:text-dark transition-all duration-300"
+              download={t.cvFileName}
+              className="action-btn inline-flex items-center gap-2 border border-border/80 bg-darker/60 text-slate-300 hover:text-accent hover:border-accent/40 font-display font-semibold text-sm px-5 py-3.5 rounded-xl"
             >
-              Download CV ↓
+              {t.cvBtn}
             </a>
           </div>
-                
-          <div className="flex gap-8 mt-10 pt-8 border-t border-border">
-            {[
-              { num: '3+', label: 'Commercial Projects' },
-              { num: '3+', label: 'Years Learning' },
-              { num: '8+', label: 'Core Skills' },
-            ].map((s) => (
-              <div key={s.label}>
-                <div className="font-display font-bold text-2xl text-accent">{s.num}</div>
-                <div className="font-body text-xs text-slate-500 mt-0.5">{s.label}</div>
+
+          <div className="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-border/80 max-w-xl">
+            <div className="bento-stat rounded-2xl bg-card/70 border border-border/80 p-4">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                {t.stats.projectsNum}
               </div>
-            ))}
+              <div className="font-body text-xs text-slate-400 mt-1">{t.stats.projectsLabel}</div>
+            </div>
+            <div className="bento-stat rounded-2xl bg-card/70 border border-border/80 p-4">
+              <div className="font-display font-extrabold text-lg sm:text-2xl text-accent" dir="ltr">
+                {t.stats.stackNum}
+              </div>
+              <div className="font-body text-xs text-slate-400 mt-1">{t.stats.stackLabel}</div>
+            </div>
+            <div className="bento-stat rounded-2xl bg-card/70 border border-border/80 p-4">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-accent2" dir="ltr">
+                {t.stats.motionNum}
+              </div>
+              <div className="font-body text-xs text-slate-400 mt-1">{t.stats.motionLabel}</div>
+            </div>
           </div>
         </div>
 
-        <div className="flex justify-center">
-          <div className="relative animate-float">
-            <div className="absolute -inset-4 rounded-2xl border border-accent/20 animate-pulse" />
-            <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-accent/20 to-accent2/10 blur-xl" />
-            <div className="relative w-72 h-96 rounded-2xl overflow-hidden border-2 border-accent/30 animate-glow">
+        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <div className="relative w-72 sm:w-80 float-card">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-accent/25 via-accent2/10 to-transparent blur-xl"
+            />
+            <div className="relative rounded-3xl overflow-hidden border border-accent/30 bg-card shadow-2xl">
               <img
                 src="/profile.jpg"
-                alt="Youssef Nabil"
-                className="w-full h-full object-cover object-top"
+                alt={t.heroName}
+                className="w-full h-[380px] sm:h-[420px] object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" />
-            </div>
-
-            <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-xl px-4 py-2 shadow-xl">
-              <div className="font-mono text-xs text-accent">⚛️ React Dev</div>
+              <div className="p-4 bg-darker/95 backdrop-blur-md border-t border-border/80 flex items-center justify-between gap-2">
+                <div>
+                  <div className="font-display font-bold text-sm text-white">{t.heroName}</div>
+                  <div className="font-body text-[11px] text-slate-400">{t.profileLocation}</div>
+                </div>
+                <a
+                  href="https://github.com/youssefNabil2295"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-xs text-accent hover:underline shrink-0"
+                >
+                  {t.githubLabel} ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
-        <span className="font-mono text-xs text-slate-500 tracking-widest">SCROLL</span>
-        <div className="w-px h-12 bg-gradient-to-b from-slate-500 to-transparent" />
       </div>
     </section>
   )
 }
 
-function About() {
+function About({ t }) {
   return (
-    <section id="about" className="py-24 px-6 relative">
-      <div className="glow-line mb-16" />
+    <section id="about" className="py-24 px-6 border-t border-border/60">
       <div className="max-w-6xl mx-auto">
-        <div className="reveal grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <span className="font-mono text-sm text-accent tracking-widest uppercase mb-4 block">
-              // about me
+        <div className="reveal grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5">
+            <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
+              {t.aboutEyebrow}
             </span>
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-6 leading-tight">
-              Building the web,<br />
-              <span className="text-accent">one component</span> at a time.
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white leading-tight mb-5">
+              {t.aboutTitle}
             </h2>
-            <div className="space-y-4 font-body text-slate-400 text-base leading-relaxed">
-              <p>
-                I'm a Front-end Developer based in Egypt, specialized in engineering high-end, clean, and interactive user interfaces using React and modern CSS architectures like Tailwind CSS.
-              </p>
-              <p>
-                Leveraging a diverse structural workflow background, I bridge user empathy with high-quality technical implementation, striving to create solid web apps that balance performance and accessibility.
-              </p>
-              <p>
-                Currently focusing on scaling commercial single-page applications, production landing pages, and interactive client portfolios with a strong emphasis on pixel-perfect layouts.
-              </p>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              {['Cairo, Egypt 🇪🇬', 'Open to Remote', 'Full-time Ready'].map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono text-xs border border-border bg-card text-slate-400 px-3 py-1.5 rounded-full"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <p className="font-body text-slate-300 text-base leading-relaxed mb-4">
+              {t.aboutP1}
+            </p>
+            <p className="font-body text-slate-400 text-sm leading-relaxed">
+              {t.aboutP2}
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { icon: '⚛️', title: 'Frontend Focus', desc: 'React-first development approach' },
-              { icon: '📱', title: 'Responsive Layouts', desc: 'Fluid design targeting all viewports' },
-              { icon: '🔗', title: 'Interactive Cards', desc: 'Handling interactive dynamic states' },
-              { icon: '🚀', title: 'Performance Oriented', desc: 'Optimizing rendering cycles' },
-            ].map((item) => (
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            {t.pillars.map((pillar, index) => (
               <div
-                key={item.title}
-                className="bg-card border border-border rounded-xl p-5 hover:border-accent/40 transition-all duration-300 group"
+                key={pillar.title}
+                style={{ transitionDelay: `${index * 70}ms` }}
+                className="bento-card bg-card border border-border/90 rounded-2xl p-6"
               >
-                <div className="text-2xl mb-3">{item.icon}</div>
-                <div className="font-display font-semibold text-white text-sm mb-1 group-hover:text-accent transition-colors">
-                  {item.title}
-                </div>
-                <div className="font-body text-xs text-slate-500">{item.desc}</div>
+                <div className="font-mono text-xs text-accent mb-2">0{index + 1}</div>
+                <h3 className="font-display font-bold text-base text-white mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="font-body text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  {pillar.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -333,82 +666,113 @@ function About() {
   )
 }
 
-function Projects() {
+function Projects({ lang, t }) {
+  const [selectedCategory, setSelectedCategory] = useState('All')
+
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === selectedCategory)
+
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="glow-line mb-16" />
+    <section id="projects" className="py-24 px-6 border-t border-border/60">
       <div className="max-w-6xl mx-auto">
-        <div className="reveal text-center mb-14">
-          <span className="font-mono text-sm text-accent tracking-widest uppercase mb-4 block">
-            // projects
-          </span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-white">
-            Things I've Built
-          </h2>
+        <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
+              {t.projectsEyebrow}
+            </span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+              {t.projectsTitle}
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((categoryKey) => {
+              const active = selectedCategory === categoryKey
+              return (
+                <button
+                  type="button"
+                  key={categoryKey}
+                  onClick={() => setSelectedCategory(categoryKey)}
+                  className={`font-body text-xs px-3.5 py-2 rounded-xl border transition-all duration-200 ${
+                    active
+                      ? 'bg-accent text-darker border-accent font-semibold shadow-sm shadow-accent/25'
+                      : 'bg-card text-slate-300 border-border hover:border-accent/45 hover:text-white'
+                  }`}
+                >
+                  {t.categories[categoryKey]}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        <div className="reveal grid md:grid-cols-3 gap-8">
-          {PROJECTS.map((project) => (
-            <div
-              key={project.title}
-              className="bg-card border border-border rounded-2xl overflow-hidden group hover:border-accent/40 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-accent/5 flex flex-col justify-between"
+        <div key={`${selectedCategory}-${lang}`} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project, index) => (
+            <article
+              key={project.liveLink}
+              style={{ animationDelay: `${index * 65}ms` }}
+              className="project-card-enter bento-card bg-card border border-border rounded-2xl p-6 flex flex-col justify-between"
             >
               <div>
-                <div
-                  className="h-44 flex items-center justify-center relative overflow-hidden"
-                  style={{
-                    background: `linear-gradient(135deg, ${project.accent}10 0%, transparent 60%), #111118`,
-                  }}
-                >
-                  <span className="text-6xl">{project.emoji}</span>
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span
+                    className="font-body text-[11px] font-medium px-2.5 py-1 rounded-lg border"
                     style={{
-                      background: `radial-gradient(circle at center, ${project.accent}15, transparent 70%)`,
+                      color: project.accent,
+                      borderColor: `${project.accent}45`,
+                      backgroundColor: `${project.accent}14`,
                     }}
-                  />
+                  >
+                    {t.categories[project.category]}
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-400">{project.year}</span>
                 </div>
 
-                <div className="p-6">
-                  <h3 className="font-display font-bold text-lg text-white mb-3 group-hover:text-accent transition-colors duration-300">
-                    {project.title}
-                  </h3>
-                  <p className="font-body text-slate-400 text-xs leading-relaxed mb-5">
-                    {project.description}
-                  </p>
+                <h3 className="font-display font-bold text-xl text-white mb-1.5">
+                  {project.title[lang]}
+                </h3>
+                <p className="font-body text-xs text-accent2 mb-4">{project.role[lang]}</p>
 
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[10px] px-2 py-0.5 rounded-md border border-border text-slate-400 bg-darker"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                <p className="font-body text-slate-300 text-sm leading-relaxed mb-5">
+                  {project.description[lang]}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-6" dir="ltr">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-darker border border-border/80 text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-border/20 mt-auto">
+              <div className="pt-4 border-t border-border/80 flex items-center justify-between gap-3">
                 <a
                   href={project.liveLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-display font-bold text-xs text-accent hover:underline transition-all duration-300"
+                  className="action-btn inline-flex items-center gap-1.5 bg-accent text-darker font-display font-bold text-xs px-4 py-2.5 rounded-xl"
                 >
-                  Live Demo 🔗
+                  <span>{t.liveDemo}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
+
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-display font-semibold text-xs text-slate-400 hover:text-white transition-colors duration-300"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-slate-300 hover:text-accent transition-colors"
                 >
-                  GitHub →
+                  <span>{t.githubLabel}</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -416,53 +780,64 @@ function Projects() {
   )
 }
 
-function Skills() {
+function Skills({ t }) {
   const [animated, setAnimated] = useState(false)
   const ref = useRef(null)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setAnimated(true)
+        if (entry.isIntersecting) {
+          setAnimated(true)
+          observer.disconnect()
+        }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     )
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section id="skills" className="py-24 px-6">
-      <div className="glow-line mb-16" />
+    <section id="skills" className="py-24 px-6 border-t border-border/60">
       <div className="max-w-6xl mx-auto" ref={ref}>
-        <div className="reveal text-center mb-14">
-          <span className="font-mono text-sm text-accent tracking-widest uppercase mb-4 block">
-            // skills
+        <div className="reveal mb-12">
+          <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
+            {t.skillsEyebrow}
           </span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-white">
-            What I Work With
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+            {t.skillsTitle}
           </h2>
         </div>
 
-        <div className="reveal grid md:grid-cols-2 gap-6">
-          {SKILLS.map((skill, i) => (
+        <div className="reveal grid lg:grid-cols-3 gap-6">
+          {t.skillGroups.map((group) => (
             <div
-              key={skill.name}
-              className="bg-card border border-border rounded-xl p-5 hover:border-accent/30 transition-all duration-300"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              key={group.title}
+              className="bento-card bg-card border border-border rounded-2xl p-6 space-y-5"
             >
-              <div className="flex justify-between items-center mb-3">
-                <div>
-                  <span className="font-display font-semibold text-white text-sm">{skill.name}</span>
-                  <span className="font-mono text-xs text-slate-600 ml-2">{skill.tag}</span>
-                </div>
-                <span className="font-mono text-xs text-accent">{skill.level}%</span>
-              </div>
-              <div className="h-1.5 bg-border rounded-full overflow-hidden">
-                <div
-                  className="skill-bar-fill h-full rounded-full bg-gradient-to-r from-accent to-accent2"
-                  style={{ width: animated ? `${skill.level}%` : '0%' }}
-                />
+              <h3 className="font-display font-bold text-base text-white pb-3 border-b border-border/80">
+                {group.title}
+              </h3>
+
+              <div className="space-y-4" dir="ltr">
+                {group.items.map((skill, idx) => (
+                  <div key={skill.name}>
+                    <div className="flex justify-between items-center text-xs mb-1.5">
+                      <span className="font-body text-slate-200 font-medium">{skill.name}</span>
+                      <span className="font-mono text-accent">{skill.level}%</span>
+                    </div>
+                    <div className="h-2 bg-darker rounded-full overflow-hidden">
+                      <div
+                        className="skill-bar-fill h-full rounded-full bg-gradient-to-r from-accent to-accent2"
+                        style={{
+                          width: animated ? `${skill.level}%` : '0%',
+                          transitionDelay: `${idx * 90}ms`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           ))}
@@ -472,81 +847,90 @@ function Skills() {
   )
 }
 
-function Contact() {
+function Contact({ t }) {
   const [copied, setCopied] = useState(null)
 
-  const copy = (text, type) => {
-    navigator.clipboard.writeText(text)
-    setCopied(type)
-    setTimeout(() => setCopied(null), 2000)
+  const copy = async (text, type) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(type)
+      setTimeout(() => setCopied(null), 2000)
+    } catch {
+      setCopied(null)
+    }
   }
 
   return (
-    <section id="contact" className="py-24 px-6">
-      <div className="glow-line mb-16" />
-      <div className="max-w-3xl mx-auto text-center">
-        <div className="reveal">
-          <span className="font-mono text-sm text-accent tracking-widest uppercase mb-4 block">
-            // contact
+    <section id="contact" className="py-24 px-6 border-t border-border/60">
+      <div className="max-w-4xl mx-auto">
+        <div className="reveal bg-card border border-border rounded-3xl p-8 sm:p-12 text-center shadow-2xl">
+          <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
+            {t.contactEyebrow}
           </span>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-4">
-            Let's Work Together
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mb-4">
+            {t.contactTitle}
           </h2>
-          <p className="font-body text-slate-400 text-base leading-relaxed mb-12 max-w-xl mx-auto">
-            I'm currently open to new opportunities. Whether you have a project in mind or just want
-            to say hi — my inbox is always open.
+          <p className="font-body text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+            {t.contactDesc}
           </p>
 
-          <div className="grid sm:grid-cols-2 gap-4 mb-10">
+          <div className="grid sm:grid-cols-2 gap-4 text-start mb-8">
             <button
+              type="button"
               onClick={() => copy('youssefnabil41995@gmail.com', 'email')}
-              className="bg-card border border-border rounded-xl p-5 text-left hover:border-accent/40 transition-all duration-300 group"
+              className="bento-card bg-darker border border-border rounded-2xl p-5 text-start group"
             >
-              <div className="font-mono text-xs text-slate-500 mb-2">📧 Email</div>
-              <div className="font-body text-white text-sm group-hover:text-accent transition-colors break-all">
+              <div className="font-body text-[11px] text-slate-400 mb-1">{t.emailLabel}</div>
+              <div className="font-body text-sm text-white group-hover:text-accent transition-colors break-all" dir="ltr">
                 youssefnabil41995@gmail.com
               </div>
-              <div className="font-mono text-xs text-accent mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                {copied === 'email' ? '✓ Copied!' : 'Click to copy'}
+              <div className="font-body text-[11px] text-accent mt-2">
+                {copied === 'email' ? t.copiedText : t.clickToCopy}
               </div>
             </button>
 
             <button
+              type="button"
               onClick={() => copy('01144197332', 'phone')}
-              className="bg-card border border-border rounded-xl p-5 text-left hover:border-accent/40 transition-all duration-300 group"
+              className="bento-card bg-darker border border-border rounded-2xl p-5 text-start group"
             >
-              <div className="font-mono text-xs text-slate-500 mb-2">📱 Phone</div>
-              <div className="font-body text-white text-sm group-hover:text-accent transition-colors">
+              <div className="font-body text-[11px] text-slate-400 mb-1">{t.phoneLabel}</div>
+              <div className="font-mono text-sm text-white group-hover:text-accent transition-colors" dir="ltr">
                 01144197332
               </div>
-              <div className="font-mono text-xs text-accent mt-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                {copied === 'phone' ? '✓ Copied!' : 'Click to copy'}
+              <div className="font-body text-[11px] text-accent mt-2">
+                {copied === 'phone' ? t.copiedText : t.clickToCopy}
               </div>
             </button>
           </div>
 
-          <div className="flex justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-3">
             <a
               href="https://github.com/youssefNabil2295"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 border border-border bg-card text-slate-400 hover:text-accent hover:border-accent/40 font-display font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-300"
+              className="action-btn inline-flex items-center gap-2 border border-border bg-darker text-slate-200 hover:text-accent hover:border-accent/40 font-display font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-              </svg>
-              GitHub
+              <span>{t.githubLabel}</span>
+              <span aria-hidden="true">↗</span>
             </a>
             <a
               href="https://www.linkedin.com/in/youssef-nabil-749a541b6"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 border border-border bg-card text-slate-400 hover:text-accent2 hover:border-accent2/40 font-display font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-300"
+              className="action-btn inline-flex items-center gap-2 border border-border bg-darker text-slate-200 hover:text-accent2 hover:border-accent2/40 font-display font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl"
             >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0h.003z" />
-              </svg>
-              LinkedIn
+              <span>{t.linkedinLabel}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://wa.me/201144197332"
+              target="_blank"
+              rel="noreferrer"
+              className="action-btn inline-flex items-center gap-2 bg-accent text-darker font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-xl"
+            >
+              <span>{t.whatsappLabel}</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -555,36 +939,28 @@ function Contact() {
   )
 }
 
-function WhatsAppButton({ isMenuOpen }) {
-  // يخفي الزرار لو قائمة الموبايل مفتوحة لتجنب تداخل الـ UI
-  if (isMenuOpen) return null;
+function WhatsAppButton({ isMenuOpen, label }) {
+  if (isMenuOpen) return null
 
   return (
     <a
       href="https://wa.me/201144197332"
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-6 right-6 z-40 bg-darker/80 backdrop-blur-sm border border-accent text-accent hover:bg-accent hover:text-dark p-3.5 rounded-full shadow-2xl transition-all duration-300 group flex items-center justify-center hover:scale-110 active:scale-95"
-      aria-label="Contact on WhatsApp"
+      aria-label={label}
+      className="action-btn fixed bottom-6 right-6 z-40 bg-card/95 backdrop-blur-md border border-accent/60 text-accent hover:bg-accent hover:text-darker px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 font-display font-bold text-xs"
     >
-      {/* نبضة مشعة (Radiant Pulse Effect) حول الزرار بلون الـ Accent */}
-      <span className="absolute -inset-1 rounded-full bg-accent/20 animate-ping opacity-75 group-hover:opacity-100 transition-opacity" />
-      
-      <svg
-        className="w-6 h-6 fill-current relative z-10"
-        viewBox="0 0 24 24"
-      >
-        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-3.559c1.649.979 3.26 1.489 4.854 1.49 5.405-.003 9.803-4.383 9.806-9.767.001-2.606-1.012-5.056-2.852-6.898C16.554 3.383 14.11 2.37 11.514 2.37c-5.413 0-9.81 4.385-9.813 9.77-.001 1.77.485 3.5 1.406 5.023l-.934 3.415 3.474-.912zm11.215-4.887c-.3-.15-1.774-.875-2.048-.974-.274-.1-.474-.15-.674.15-.2.3-.774.974-.949 1.174-.175.2-.35.225-.65.075-1.125-.562-1.913-1.012-2.662-2.3-.199-.343.199-.319.57-.104.333.193.65.65.65.65.2.3.2.55.1.75-.1.2-.5 1.2-1.15 1.75-.42.355-.85.15-1.15-.05-1.637-.818-2.684-1.803-3.262-2.82-.175-.3-.025-.463.125-.613.135-.135.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.674-1.624-.924-2.224-.244-.588-.493-.508-.674-.517-.175-.008-.375-.01-.575-.01-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.11 3.224 5.112 4.525.714.31 1.272.495 1.708.634.717.228 1.37.195 1.886.118.574-.085 1.774-.725 2.024-1.425.25-.7 2.5-2.425.175-2.575z" />
-      </svg>
+      <span>{label}</span>
+      <span aria-hidden="true">↗</span>
     </a>
   )
 }
 
-function Footer() {
+function Footer({ t }) {
   return (
-    <footer className="border-t border-border py-8 px-6 text-center">
-      <p className="font-mono text-xs text-slate-600">
-        Built by <span className="text-accent">Youssef Nabil</span> · 2026
+    <footer className="border-t border-border/80 py-8 px-6 text-center">
+      <p className="font-body text-xs text-slate-400">
+        {t.footerPrefix} <span className="text-white font-medium">{t.footerAuthor}</span> · 2026
       </p>
     </footer>
   )
@@ -592,22 +968,50 @@ function Footer() {
 
 // ─── APP ─────────────────────────────────────────────────
 export default function App() {
-  const [activeNav, setActiveNav] = useState('Home')
+  const [lang, setLang] = useState('en')
+  const [activeNav, setActiveNav] = useState('home')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  useReveal()
+
+  const t = UI_TEXT[lang]
+  const isRtl = lang === 'ar'
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
+  }, [lang, isRtl])
+
+  useReveal(lang)
+  useScrollSpy(setActiveNav)
+
+  const handleToggleLang = () => {
+    setLang((prev) => (prev === 'en' ? 'ar' : 'en'))
+    setIsMenuOpen(false)
+  }
 
   return (
-    <div className="min-h-screen bg-dark text-white relative">
+    <div
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="min-h-screen bg-dark text-white relative selection:bg-accent/25 selection:text-accent"
+    >
       <CursorGlow />
-      <Navbar active={activeNav} setActive={setActiveNav} menuOpen={isMenuOpen} setMenuOpen={setIsMenuOpen} />
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Contact />
-      <Footer />
-      {/* استدعاء زر الواتساب العائم وتمرير حالة المنيو */}
-      <WhatsAppButton isMenuOpen={isMenuOpen} />
+      <Navbar
+        lang={lang}
+        onToggleLang={handleToggleLang}
+        t={t}
+        active={activeNav}
+        setActive={setActiveNav}
+        menuOpen={isMenuOpen}
+        setMenuOpen={setIsMenuOpen}
+      />
+      <main>
+        <Hero t={t} />
+        <About t={t} />
+        <Projects lang={lang} t={t} />
+        <Skills t={t} />
+        <Contact t={t} />
+      </main>
+      <Footer t={t} />
+      <WhatsAppButton isMenuOpen={isMenuOpen} label={t.whatsappLabel} />
     </div>
   )
 }

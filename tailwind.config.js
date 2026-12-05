@@ -7,12 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        accent: '#00f5a0',
-        accent2: '#00d4ff',
-        dark: '#0a0a0f',
-        darker: '#050508',
-        card: '#111118',
-        border: '#1e1e2e',
+        accent: '#2dd4bf',
+        accent2: '#38bdf8',
+        dark: '#090d16',
+        darker: '#05080f',
+        card: '#111827',
+        border: '#1e293b',
       },
       fontFamily: {
         display: ['"Syne"', 'sans-serif'],
@@ -35,8 +35,8 @@ export default {
           '100%': { opacity: '1' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 20px rgba(0,245,160,0.3)' },
-          '100%': { boxShadow: '0 0 40px rgba(0,245,160,0.7)' },
+          '0%': { boxShadow: '0 0 20px rgba(45,212,191,0.22)' },
+          '100%': { boxShadow: '0 0 36px rgba(56,189,248,0.42)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },

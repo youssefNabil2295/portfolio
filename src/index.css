@@ -2,72 +2,247 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
+/* ─── THEME VARIABLES ──────────────────────────────────── */
+:root {
+  --bg-dark: #070b14;
+  --bg-darker: #04070e;
+  --bg-card: #0d1424;
+  --border-color: #1e293b;
+  --accent: #38bdf8;
+  --accent2: #2dd4bf;
+}
+
+/* ─── BASE & SCROLLING ─────────────────────────────────── */
+html {
   scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: #ffffff;
 }
 
 body {
-  background-color: #0a0a0f;
-  color: #e2e8f0;
-  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-dark);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0f;
-}
-::-webkit-scrollbar-thumb {
-  background: #00f5a0;
-  border-radius: 3px;
+/* ─── COLOR UTILITIES ──────────────────────────────────── */
+.bg-dark {
+  background-color: var(--bg-dark);
 }
 
-/* Noise texture overlay */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
+.bg-darker {
+  background-color: var(--bg-darker);
 }
 
-/* Glow line */
-.glow-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #00f5a0, transparent);
+.bg-card {
+  background-color: var(--bg-card);
 }
 
-/* Section fade in on scroll */
+.border-border {
+  border-color: var(--border-color);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.border-accent {
+  border-color: var(--accent);
+}
+
+.text-accent2 {
+  color: var(--accent2);
+}
+
+/* ─── REVEAL ON SCROLL (GPU ONLY) ──────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.7s ease;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
+
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Skill bar animation */
-.skill-bar-fill {
-  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+/* ─── HERO & MOTION ACCENTS ────────────────────────────── */
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(56px);
+  opacity: 0.45;
+  will-change: transform;
 }
 
-/* Cursor glow */
+.hero-orb-1 {
+  width: 440px;
+  height: 440px;
+  top: -80px;
+  right: 12%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+  animation: orbDriftA 11s ease-in-out infinite alternate;
+}
+
+.hero-orb-2 {
+  width: 360px;
+  height: 360px;
+  bottom: 4%;
+  left: 8%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.2), transparent 70%);
+  animation: orbDriftB 13s ease-in-out infinite alternate;
+}
+
+.float-card {
+  animation: cardFloat 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bento-card {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+  will-change: transform;
+}
+
+.bento-card:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.bento-stat {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.bento-stat:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.action-btn {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.action-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+.project-card-enter {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: projectIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─── CURSOR GLOW (SMOOTH RAF) ─────────────────────────── */
 .cursor-glow {
-  pointer-events: none;
   position: fixed;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,245,160,0.06) 0%, transparent 70%);
-  transform: translate(-50%, -50%);
-  transition: all 0.1s ease;
-  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 380px;
+  transform: translate3d(-500px, -500px, 0) translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.1) 0%,
+    rgba(45, 212, 191, 0.04) 40%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+/* ─── SKILL BAR FILL ───────────────────────────────────── */
+.skill-bar-fill {
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width;
+}
+
+/* ─── KEYFRAMES ────────────────────────────────────────── */
+@keyframes orbDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-26px, 22px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(24px, -20px, 0) scale(1.05);
+  }
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes projectIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ─── ACCESSIBILITY: REDUCED MOTION ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .project-card-enter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  .hero-orb,
+  .float-card,
+  .cursor-glow {
+    display: none;
+    animation: none;
+  }
+
+  .skill-bar-fill,
+  .bento-card,
+  .bento-stat,
+  .action-btn {
+    transition: none;
+  }
 }
