@@ -15,8 +15,8 @@ export default {
         border: '#1e293b',
       },
       fontFamily: {
-        display: ['"Syne"', 'sans-serif'],
-        body: ['"DM Sans"', 'sans-serif'],
+        display: ['"Cairo"', 'sans-serif'],
+        body: ['"Cairo"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       animation: {

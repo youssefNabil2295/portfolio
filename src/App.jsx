@@ -26,7 +26,7 @@ const UI_TEXT = {
     cvBtn: 'Download CV ↓',
     cvFileName: 'youssef-nabil-cv.pdf',
     stats: {
-      projectsNum: '5',
+      projectsNum: '8',
       projectsLabel: 'Live Projects',
       stackNum: 'React / Next',
       stackLabel: 'Core Stack',
@@ -133,7 +133,7 @@ const UI_TEXT = {
     cvBtn: 'تحميل السيرة الذاتية ↓',
     cvFileName: 'youssef-nabil-cv.pdf',
     stats: {
-      projectsNum: '5',
+      projectsNum: '8',
       projectsLabel: 'مشاريع حية',
       stackNum: 'React / Next',
       stackLabel: 'التقنيات الأساسية',
@@ -222,6 +222,51 @@ const UI_TEXT = {
 
 const PROJECTS = [
   {
+    title: { en: 'Hawash Sanitary Ware Store', ar: 'حواش للأدوات الصحية' },
+    category: 'E-Commerce',
+    role: { en: 'Full Store: Products, Cart, Orders & Admin', ar: 'متجر كامل: منتجات وسلة وطلبات وأدمن' },
+    year: '2026',
+    description: {
+      en: 'Sales-focused e-commerce store for sanitary ware — mixers, basins, toilets, showers and accessories — with offers, cart, checkout and an admin dashboard.',
+      ar: 'متجر إلكتروني مركز على البيع للأدوات الصحية: خلاطات وأحواض وقواعد حمام ودش وإكسسوارات، بعروض وخصومات وسلة وطلبات ولوحة أدمن.',
+    },
+    tags: ['Next.js', 'Tailwind CSS', 'E-Commerce', 'Admin Dashboard', 'SEO'],
+    accent: '#c19a3d',
+    liveLink: 'https://hawash-store-olive.vercel.app/',
+    image: '/projects/hawash.webp',
+    github: 'https://github.com/youssefNabil2295',
+  },
+  {
+    title: { en: 'Masa Modest Sportswear Store', ar: 'ماسا — ملابس رياضية محتشمة' },
+    category: 'E-Commerce',
+    role: { en: 'Full Store: Products, Cart, Orders & Admin', ar: 'متجر كامل: منتجات وسلة وطلبات وأدمن' },
+    year: '2026',
+    description: {
+      en: 'E-commerce store for modest sportswear and sports hijab with category pages, search and filters, cart, checkout and admin, built with SEO-first independent pages.',
+      ar: 'متجر ملابس رياضية محتشمة وحجاب رياضي بصفحات أقسام مستقلة وبحث وفلترة وسلة وطلبات وأدمن، مبني بتركيز على SEO.',
+    },
+    tags: ['Next.js', 'Tailwind CSS', 'E-Commerce', 'SEO', 'Admin Dashboard'],
+    accent: '#e7548c',
+    liveLink: 'https://masa-store-weld.vercel.app/',
+    image: '/projects/masa.jpg',
+    github: 'https://github.com/youssefNabil2295',
+  },
+  {
+    title: { en: 'Nada Mosaad Dress Rental', ar: 'ندى مسعد — تأجير فساتين' },
+    category: 'E-Commerce',
+    role: { en: 'Rental Store: Booking by Occasion Date & Admin', ar: 'متجر تأجير: حجز بتاريخ المناسبة وأدمن' },
+    year: '2026',
+    description: {
+      en: 'Dress rental store for wedding, soiree and kids dresses with booking by occasion date, cart, checkout and an admin dashboard.',
+      ar: 'متجر تأجير فساتين زفاف وسواريه وأطفال بحجز بتاريخ المناسبة وسلة وطلبات ولوحة أدمن.',
+    },
+    tags: ['Next.js', 'Tailwind CSS', 'Booking Flow', 'SEO', 'Admin Dashboard'],
+    accent: '#1f7a63',
+    liveLink: 'https://nada-mosaad-store.vercel.app/',
+    image: '/projects/nada.jpg',
+    github: 'https://github.com/youssefNabil2295',
+  },
+  {
     title: {
       en: 'Perfect Care Clinics',
       ar: 'عيادات بيرفكت كير (Perfect Care Clinics)',
@@ -298,7 +343,8 @@ const PROJECTS = [
     },
     tags: ['React', 'Tailwind CSS', 'UI/UX Design', 'Interactive UI', 'Multi-Page Navigation'],
     accent: '#f472b6',
-    liveLink: 'https://she-clinic.vercel.app/',
+    liveLink: 'https://shecliniceg.com/',
+    image: '/projects/sheclinic.jpg',
     github: 'https://github.com/youssefNabil2295',
   },
   {
@@ -523,7 +569,7 @@ function Hero({ t }) {
             <span className="font-mono text-xs text-accent tracking-wide">{t.heroBadge}</span>
           </div>
 
-          <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-[1.12] mb-5">
+          <h1 className="font-display font-black text-5xl sm:text-7xl tracking-tight text-white leading-[1.08] mb-5">
             {t.heroName}
             <span className="block bg-gradient-to-r from-accent via-accent2 to-accent bg-clip-text text-transparent text-2xl sm:text-4xl mt-3 leading-[1.25]">
               {t.heroHeadline}
@@ -632,7 +678,7 @@ function About({ t }) {
             <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
               {t.aboutEyebrow}
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white leading-tight mb-5">
+            <h2 className="font-display font-black text-4xl sm:text-5xl tracking-tight text-white leading-tight mb-5">
               {t.aboutTitle}
             </h2>
             <p className="font-body text-slate-300 text-base leading-relaxed mb-4">
@@ -682,7 +728,7 @@ function Projects({ lang, t }) {
             <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
               {t.projectsEyebrow}
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+            <h2 className="font-display font-black text-4xl sm:text-5xl tracking-tight text-white">
               {t.projectsTitle}
             </h2>
           </div>
@@ -713,8 +759,28 @@ function Projects({ lang, t }) {
             <article
               key={project.liveLink}
               style={{ animationDelay: `${index * 65}ms` }}
-              className="project-card-enter bento-card bg-card border border-border rounded-2xl p-6 flex flex-col justify-between"
+              className="project-card-enter bento-card group overflow-hidden bg-card border border-border rounded-3xl flex flex-col justify-between"
             >
+              {project.image ? (
+                <a href={project.liveLink} target="_blank" rel="noreferrer" className="block overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title[lang]}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </a>
+              ) : (
+                <div
+                  className="flex aspect-[16/10] w-full items-center justify-center"
+                  style={{ background: `linear-gradient(140deg, ${project.accent}33, transparent 65%)` }}
+                >
+                  <span className="font-display text-5xl font-black" style={{ color: project.accent }}>
+                    {project.title.en.charAt(0)}
+                  </span>
+                </div>
+              )}
+              <div className="flex flex-1 flex-col justify-between p-6">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
@@ -772,6 +838,7 @@ function Projects({ lang, t }) {
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
+              </div>
             </article>
           ))}
         </div>
@@ -805,7 +872,7 @@ function Skills({ t }) {
           <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
             {t.skillsEyebrow}
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+          <h2 className="font-display font-black text-4xl sm:text-5xl tracking-tight text-white">
             {t.skillsTitle}
           </h2>
         </div>
@@ -867,7 +934,7 @@ function Contact({ t }) {
           <span className="font-mono text-xs text-accent uppercase tracking-widest block mb-3">
             {t.contactEyebrow}
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white mb-4">
+          <h2 className="font-display font-black text-4xl sm:text-5xl tracking-tight text-white mb-4">
             {t.contactTitle}
           </h2>
           <p className="font-body text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">

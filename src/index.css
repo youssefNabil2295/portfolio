@@ -246,3 +246,7 @@ body {
     transition: none;
   }
 }
+body { font-family: "Cairo", sans-serif; letter-spacing: 0; }
+::selection { background: #2dd4bf; color: #04070e; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
