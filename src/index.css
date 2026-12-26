@@ -4,12 +4,12 @@
 
 /* ─── THEME VARIABLES ──────────────────────────────────── */
 :root {
-  --bg-dark: #070b14;
-  --bg-darker: #04070e;
-  --bg-card: #0d1424;
-  --border-color: #1e293b;
-  --accent: #38bdf8;
-  --accent2: #2dd4bf;
+  --bg-dark: #0a0a0b;
+  --bg-darker: #060607;
+  --bg-card: #131315;
+  --border-color: #26262b;
+  --accent: #c9a45c;
+  --accent2: #d6c08a;
 }
 
 /* ─── BASE & SCROLLING ─────────────────────────────────── */
@@ -88,7 +88,7 @@ body {
   height: 440px;
   top: -80px;
   right: 12%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+  background: radial-gradient(circle, rgba(201, 164, 92, 0.28), transparent 70%);
   animation: orbDriftA 11s ease-in-out infinite alternate;
 }
 
@@ -97,7 +97,7 @@ body {
   height: 360px;
   bottom: 4%;
   left: 8%;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.2), transparent 70%);
+  background: radial-gradient(circle, rgba(214, 192, 138, 0.2), transparent 70%);
   animation: orbDriftB 13s ease-in-out infinite alternate;
 }
 
@@ -116,7 +116,7 @@ body {
 
 .bento-card:hover {
   transform: translate3d(0, -5px, 0);
-  border-color: rgba(56, 189, 248, 0.5);
+  border-color: rgba(201, 164, 92, 0.5);
 }
 
 .bento-stat {
@@ -125,7 +125,7 @@ body {
 
 .bento-stat:hover {
   transform: translate3d(0, -3px, 0);
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: rgba(201, 164, 92, 0.45);
 }
 
 .action-btn {
@@ -161,8 +161,8 @@ body {
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.1) 0%,
-    rgba(45, 212, 191, 0.04) 40%,
+    rgba(201, 164, 92, 0.1) 0%,
+    rgba(214, 192, 138, 0.04) 40%,
     transparent 72%
   );
   pointer-events: none;
@@ -247,6 +247,6 @@ body {
   }
 }
 body { font-family: "Cairo", sans-serif; letter-spacing: 0; }
-::selection { background: #2dd4bf; color: #04070e; }
+::selection { background: #c9a45c; color: #060607; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }

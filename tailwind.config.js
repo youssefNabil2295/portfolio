@@ -7,12 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        accent: '#2dd4bf',
-        accent2: '#38bdf8',
-        dark: '#090d16',
-        darker: '#05080f',
-        card: '#111827',
-        border: '#1e293b',
+        accent: '#c9a45c',
+        accent2: '#d6c08a',
+        dark: '#0a0a0b',
+        darker: '#060607',
+        card: '#131315',
+        border: '#26262b',
       },
       fontFamily: {
         display: ['"Cairo"', 'sans-serif'],
